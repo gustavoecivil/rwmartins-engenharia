@@ -247,9 +247,9 @@
 </div>
 
 <dialog id="qrbox" aria-label="QR code do cartão">
-  <img src="assets/qr.svg" alt="QR code que abre este cartão digital" width="300" height="300">
-  <p>Aponte a câmera do celular</p>
-  <small id="qrurl"></small>
+  <img src="assets/qr.svg" alt="QR code com o contato da RW Martins Engenharia" width="300" height="300">
+  <p>Aponte a câmera e salve o contato</p>
+  <small>Abre direto o "Adicionar aos contatos", no iPhone e no Android</small>
   <button type="button" id="qrclose">Fechar</button>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -265,7 +265,6 @@
   });
 
   const box = document.getElementById('qrbox');
-  document.getElementById('qrurl').textContent = url.replace(/^https?:\/\//, '');
   document.getElementById('qr').addEventListener('click', () => box.showModal());
   document.getElementById('qrclose').addEventListener('click', () => box.close());
   box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
