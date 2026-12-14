@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RW Martins Engenharia · Cartão digital</title>
+<meta name="description" content="RW Martins Engenharia, no mercado desde 1998. Salve nosso contato e fale com a gente pelo WhatsApp.">
+<meta name="theme-color" content="#0c1729">
+<!--OG-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="RW Martins Engenharia">
+<meta property="og:description" content="No mercado desde 1998. Toque para salvar nosso contato.">
+<meta property="og:url" content="https://rwmartins-engenharia.vercel.app/">
+<meta property="og:image" content="https://rwmartins-engenharia.vercel.app/assets/og.jpg">
+<!--/OG-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#0a1424;
+    --navy-800:#0c1729;
+    --navy-700:#13233a;   /* miolo dos círculos do cartão original */
+    --ring:#475e88;       /* anel dos círculos do cartão original */
+    --silver:#d5d9e0;
+    --muted:#9aa3b2;
+    --gold-1:#b8913a;
+    --gold-2:#e9c869;
+    --line:rgba(255,255,255,.09);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--navy-900)}
+  body{
+    font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #1b355c 0%, transparent 60%),
+      linear-gradient(180deg,#0f1f38 0%,var(--navy-900) 100%);
+  }
+  a{color:inherit;text-decoration:none}
+  .card{
+    position:relative;max-width:460px;margin:0 auto;min-height:100vh;
+    background:var(--navy-800);overflow:hidden;
+    box-shadow:0 0 80px rgba(0,0,0,.45);
+  }
+
+  /* ---------- Topo: a mesma parede com o logo 3D do cartão original ---------- */
+  .hero{
+    position:relative;height:min(118vw,540px);
+    background:url("assets/hero.jpg") center 0 / cover no-repeat;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(12,23,41,0) 55%,rgba(12,23,41,.85) 86%,var(--navy-800) 100%);
+  }
+  .tagline{
+    position:relative;z-index:1;margin-top:-34px;text-align:center;
+    font-style:italic;font-weight:600;font-size:17px;letter-spacing:.01em;color:#a9afba;
+  }
+  .slogan{position:relative;text-align:center;margin-top:12px;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-2)}
+  .services{
+    display:flex;align-items:center;gap:14px;margin-top:10px;padding:15px 18px;border-radius:18px;
+    border:1px solid rgba(233,200,105,.4);color:var(--gold-2);background:rgba(233,200,105,.05);
+  }
+  .services:active{transform:scale(.98)}
+  .services svg{flex:none;width:26px;height:26px}
+  .services span{flex:1}
+  .services b{display:block;font-size:16px;font-weight:700}
+  .services small{display:block;font-size:12.5px;font-weight:500;color:var(--silver);margin-top:2px}
+  .services .chev{width:18px;height:18px;opacity:.7}
+  main{padding-bottom:84px !important}
+  /* versão PDF: mesma página, sem os botões que só funcionam no navegador */
+  @media print{
+    @page{size:460px 1520px;margin:0}
+    html,body{background:var(--navy-800)}
+    body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card{box-shadow:none;min-height:0}
+    .tools{display:none!important}
+    main{padding-bottom:20px!important}
+    .in{opacity:1!important;transform:none!important;animation:none!important}
+  }
+  .rule{
+    width:64px;height:2px;margin:14px auto 0;border-radius:2px;
+    background:linear-gradient(90deg,var(--gold-1),var(--gold-2));
+  }
+
+  main{padding:26px 20px 36px}
+
+  /* ---------- Ação principal: salvar contato ---------- */
+  .save{
+    display:flex;align-items:center;gap:14px;width:100%;
+    padding:16px 18px;border-radius:18px;border:0;cursor:pointer;font:inherit;
+    color:#1b1405;text-align:left;
+    background:linear-gradient(135deg,var(--gold-2) 0%,#d6ad4c 55%,var(--gold-1) 100%);
+    box-shadow:0 10px 28px rgba(201,162,74,.25), inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .save:active{transform:scale(.98)}
+  .save svg{flex:none;width:30px;height:30px}
+  .save b{display:block;font-size:17px;font-weight:700}
+  .save small{display:block;font-size:12.5px;font-weight:500;opacity:.8;margin-top:2px}
+
+  h2{
+    margin:30px 4px 12px;font-size:11.5px;font-weight:600;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  }
+
+  /* ---------- Círculos com anel, iguais aos do cartão original ---------- */
+  .ring{
+    flex:none;display:grid;place-items:center;border-radius:50%;
+    background:var(--navy-700);box-shadow:0 0 0 6px var(--ring);
+    width:46px;height:46px;
+  }
+  .ring img{width:52%;height:52%;object-fit:contain}
+  .ring img.fb{width:36%}
+
+  /* ---------- Lista de contatos ---------- */
+  .list{display:grid;gap:10px}
+  .row{
+    display:flex;align-items:center;gap:18px;padding:14px 16px 14px 18px;
+    border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035);
+    transition:background .15s ease, transform .15s ease;
+  }
+  .row:active{transform:scale(.985);background:rgba(255,255,255,.07)}
+  .row .txt{flex:1;min-width:0}
+  .row .k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-2)}
+  .row .v{display:block;font-size:15.5px;font-weight:500;color:var(--silver);margin-top:3px;
+          overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chev{flex:none;width:18px;height:18px;opacity:.45}
+
+  /* ---------- Redes ---------- */
+  .social{display:flex;justify-content:space-around;padding:6px 0 2px}
+  .social a{display:grid;justify-items:center;gap:14px;font-size:12.5px;font-weight:500;color:var(--silver)}
+  .social .ring{width:60px;height:60px;box-shadow:0 0 0 7px var(--ring);transition:transform .15s ease}
+  .social a:active .ring{transform:scale(.94)}
+
+  /* ---------- Compartilhar / QR ---------- */
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+  .tool{
+    display:flex;align-items:center;justify-content:center;gap:9px;padding:14px 10px;
+    border-radius:14px;border:1px solid rgba(233,200,105,.35);background:transparent;
+    color:var(--gold-2);font:600 14px/1 "Montserrat",system-ui,sans-serif;cursor:pointer;
+  }
+  .tool svg{width:19px;height:19px}
+  .tool:active{background:rgba(233,200,105,.08)}
+
+  footer{
+    text-align:center;padding:30px 20px 40px;font-size:11.5px;letter-spacing:.08em;color:#6f7889;
+  }
+
+  /* ---------- Janela do QR ---------- */
+  dialog{
+    margin:auto;border:0;border-radius:22px;padding:26px 24px 22px;width:min(88vw,340px);
+    background:#fff;color:var(--navy-800);text-align:center;
+  }
+  dialog::backdrop{background:rgba(5,10,20,.78);backdrop-filter:blur(3px)}
+  dialog img{width:100%;height:auto;display:block}
+  dialog p{font-size:14px;font-weight:600;margin-top:14px}
+  dialog small{display:block;font-size:12px;color:#5b6475;margin-top:4px;word-break:break-all}
+  dialog button{
+    margin-top:18px;width:100%;padding:13px;border-radius:12px;border:0;cursor:pointer;
+    background:var(--navy-800);color:#fff;font:600 14px "Montserrat",system-ui,sans-serif;
+  }
+
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;
+    background:#fff;color:var(--navy-800);padding:12px 18px;border-radius:12px;
+    font-size:14px;font-weight:600;transition:all .25s ease;pointer-events:none;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* entrada suave, desligada para quem pede menos movimento */
+  @media (prefers-reduced-motion:no-preference){
+    .in{opacity:0;transform:translateY(10px);animation:in .5s ease forwards}
+    .d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
+    @keyframes in{to{opacity:1;transform:none}}
+  }
+  :focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <header class="hero" role="img" aria-label="Logo RW Martins Engenharia"></header>
+  <p class="tagline in">Atuação no mercado desde 1998</p>
+  <div class="rule in"></div>
+  <p class="slogan in">Reforma · Construção · Engenharia</p>
+
+  <main>
+    <a class="save in d1" href="contato.vcf" type="text/vcard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2.5 21c.6-3.6 3.3-6 6.5-6s5.9 2.4 6.5 6"/><path d="M19 8v6M16 11h6"/></svg>
+      <span><b>Salvar contato</b><small>Fica na sua agenda e aparece no WhatsApp</small></span>
+    </a>
+
+    <a class="services in d1" href="servicos.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>
+      <span><b>Nossos serviços</b><small>Reformas, construção, pavimentação e obras públicas</small></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </a>
+
+    <h2 class="in d2">Fale com a gente</h2>
+    <div class="list in d2">
+      <a class="row" href="https://wa.me/5531984010073?text=Ol%C3%A1!%20Vim%20pelo%20cart%C3%A3o%20digital%20da%20RW%20Martins%20Engenharia." target="_blank" rel="noopener">
+        <span class="ring"><img src="assets/ic-whatsapp.png" alt=""></span>
+        <span class="txt"><span class="k">WhatsApp · Escritório</span><span class="v">(31) 98401-0073</span></span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+      <a class="row" href="https://wa.me/5531986667444?text=Ol%C3%A1!%20Vim%20pelo%20cart%C3%A3o%20digital%20da%20RW%20Martins%20Engenharia%20e%20gostaria%20de%20falar%20sobre%20uma%20obra." target="_blank" rel="noopener">
+        <span class="ring"><img src="assets/ic-whatsapp.png" alt=""></span>
+        <span class="txt"><span class="k">WhatsApp · Engenharia</span><span class="v">(31) 98666-7444</span></span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+      <a class="row" href="mailto:rwmeng.adm@gmail.com">
+        <span class="ring"><img src="assets/ic-email.png" alt=""></span>
+        <span class="txt"><span class="k">E-mail · Escritório</span><span class="v">rwmeng.adm@gmail.com</span></span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+      <a class="row" href="mailto:licitacao.rw@gmail.com">
+        <span class="ring"><img src="assets/ic-email.png" alt=""></span>
+        <span class="txt"><span class="k">E-mail · Licitações</span><span class="v">licitacao.rw@gmail.com</span></span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <h2 class="in d3">Redes</h2>
+    <nav class="social in d3" aria-label="Redes sociais">
+      <a href="https://www.instagram.com/rwmartins.eng/" target="_blank" rel="noopener"><span class="ring"><img src="assets/ic-instagram.png" alt=""></span>Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=100077917191831" target="_blank" rel="noopener"><span class="ring"><img class="fb" src="assets/ic-facebook.png" alt=""></span>Facebook</a>
+      <a href="https://www.linkedin.com/in/adv-eng-renato-w-m-4a751967/" target="_blank" rel="noopener"><span class="ring"><img src="assets/ic-linkedin.png" alt=""></span>LinkedIn</a>
+    </nav>
+
+    <div class="tools in d4">
+      <button class="tool" id="share" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+        Compartilhar
+      </button>
+      <button class="tool" id="qr" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>
+        QR code
+      </button>
+    </div>
+  </main>
+
+  <footer>RW MARTINS ENGENHARIA · DESDE 1998</footer>
+</div>
+
+<dialog id="qrbox" aria-label="QR code do cartão">
+  <img src="assets/qr.svg" alt="QR code que abre este cartão digital" width="300" height="300">
+  <p>Aponte a câmera do celular</p>
+  <small id="qrurl"></small>
+  <button type="button" id="qrclose">Fechar</button>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  const url = location.href.split('#')[0];
+  const toast = (t) => { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); };
+
+  document.getElementById('share').addEventListener('click', async () => {
+    const data = { title: 'RW Martins Engenharia', text: 'Cartão digital da RW Martins Engenharia:', url };
+    if (navigator.share) { try { await navigator.share(data); } catch (e) {} return; }
+    try { await navigator.clipboard.writeText(url); toast('Link copiado'); } catch (e) { prompt('Copie o link:', url); }
+  });
+
+  const box = document.getElementById('qrbox');
+  document.getElementById('qrurl').textContent = url.replace(/^https?:\/\//, '');
+  document.getElementById('qr').addEventListener('click', () => box.showModal());
+  document.getElementById('qrclose').addEventListener('click', () => box.close());
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+</script>
+<script src="assets/chat.js" defer></script>
+</body>
+</html>
